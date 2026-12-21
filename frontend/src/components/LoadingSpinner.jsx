@@ -7,13 +7,13 @@ const LoadingSpinner = ({ message = 'Loading content...' }) => {
         style={{
           width: '40px',
           height: '40px',
-          border: '4px solid #e2e8f0',
-          borderTop: '4px solid #2563eb',
+          border: '4px solid var(--border-color)',
+          borderTop: '4px solid var(--primary)',
           borderRadius: '50%',
           animation: 'spin 0.8s linear infinite'
         }}
       />
-      <p style={{ marginTop: '1rem', color: '#64748b', fontSize: '0.95rem' }}>{message}</p>
+      <p style={{ marginTop: '1rem', color: 'var(--text-light)', fontSize: '0.95rem' }}>{message}</p>
       <style>{`
         @keyframes spin {
           0% { transform: rotate(0deg); }

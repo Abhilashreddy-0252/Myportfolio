@@ -62,7 +62,7 @@ function App() {
   useEffect(() => {
     if (currentView !== 'public') return;
 
-    const sections = ['home', 'about', 'skills', 'projects', 'certifications', 'resume', 'contact'];
+    const sections = ['home', 'about', 'internships', 'skills', 'projects', 'certifications', 'resume', 'contact'];
     const handleScroll = () => {
       const scrollPosition = window.scrollY + 100;
       for (let i = sections.length - 1; i >= 0; i--) {

@@ -35,8 +35,8 @@ const ProjectModal = ({ project, onClose }) => {
 
           {/* Overview */}
           <div style={{ marginBottom: '1.5rem' }}>
-            <h4 style={{ fontSize: '1.05rem', fontWeight: 700, color: '#0f172a', marginBottom: '0.5rem' }}>Project Overview</h4>
-            <p style={{ fontSize: '0.95rem', color: '#475569', lineHeight: 1.7 }}>
+            <h4 style={{ fontSize: '1.05rem', fontWeight: 700, color: 'var(--text-main)', marginBottom: '0.5rem' }}>Project Overview</h4>
+            <p style={{ fontSize: '0.95rem', color: 'var(--text-muted)', lineHeight: 1.7 }}>
               {project.overview || project.shortDescription}
             </p>
           </div>
@@ -46,9 +46,9 @@ const ProjectModal = ({ project, onClose }) => {
             <div style={{ marginBottom: '1.5rem' }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginBottom: '0.6rem' }}>
                 <Target size={18} color="var(--primary)" />
-                <h4 style={{ fontSize: '1.05rem', fontWeight: 700, color: '#0f172a' }}>Key Objectives</h4>
+                <h4 style={{ fontSize: '1.05rem', fontWeight: 700, color: 'var(--text-main)' }}>Key Objectives</h4>
               </div>
-              <ul style={{ paddingLeft: '1.25rem', color: '#475569', fontSize: '0.9rem', lineHeight: 1.6 }}>
+              <ul style={{ paddingLeft: '1.25rem', color: 'var(--text-muted)', fontSize: '0.9rem', lineHeight: 1.6 }}>
                 {project.objectives.map((obj, i) => (
                   <li key={i} style={{ marginBottom: '0.3rem' }}>{obj}</li>
                 ))}
@@ -59,7 +59,7 @@ const ProjectModal = ({ project, onClose }) => {
           {/* Technologies Used */}
           {project.technologies && project.technologies.length > 0 && (
             <div style={{ marginBottom: '1.5rem' }}>
-              <h4 style={{ fontSize: '1.05rem', fontWeight: 700, color: '#0f172a', marginBottom: '0.6rem' }}>Technologies & Stack</h4>
+              <h4 style={{ fontSize: '1.05rem', fontWeight: 700, color: 'var(--text-main)', marginBottom: '0.6rem' }}>Technologies & Stack</h4>
               <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.5rem' }}>
                 {project.technologies.map((tech, i) => (
                   <span key={i} className="badge badge-blue">{tech}</span>
@@ -71,10 +71,10 @@ const ProjectModal = ({ project, onClose }) => {
           {/* Key Features */}
           {project.features && project.features.length > 0 && (
             <div style={{ marginBottom: '1.5rem' }}>
-              <h4 style={{ fontSize: '1.05rem', fontWeight: 700, color: '#0f172a', marginBottom: '0.6rem' }}>Key Features</h4>
+              <h4 style={{ fontSize: '1.05rem', fontWeight: 700, color: 'var(--text-main)', marginBottom: '0.6rem' }}>Key Features</h4>
               <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: '0.6rem' }}>
                 {project.features.map((feat, i) => (
-                  <div key={i} style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', backgroundColor: 'var(--bg-alt)', padding: '0.5rem 0.75rem', borderRadius: 'var(--radius-sm)', fontSize: '0.85rem', color: '#0f172a' }}>
+                  <div key={i} style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', backgroundColor: 'var(--bg-alt)', padding: '0.5rem 0.75rem', borderRadius: 'var(--radius-sm)', fontSize: '0.85rem', color: 'var(--text-main)' }}>
                     <CheckCircle size={16} color="var(--primary)" />
                     <span>{feat}</span>
                   </div>
@@ -88,14 +88,14 @@ const ProjectModal = ({ project, onClose }) => {
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: '1rem', marginBottom: '1.75rem', paddingTop: '1rem', borderTop: '1px solid var(--border-color)' }}>
               {project.challenges && (
                 <div>
-                  <h5 style={{ fontSize: '0.9rem', fontWeight: 700, color: '#0f172a', marginBottom: '0.3rem' }}>Technical Challenges</h5>
-                  <p style={{ fontSize: '0.85rem', color: '#64748b', lineHeight: 1.6 }}>{project.challenges}</p>
+                  <h5 style={{ fontSize: '0.9rem', fontWeight: 700, color: 'var(--text-main)', marginBottom: '0.3rem' }}>Technical Challenges</h5>
+                  <p style={{ fontSize: '0.85rem', color: 'var(--text-light)', lineHeight: 1.6 }}>{project.challenges}</p>
                 </div>
               )}
               {project.outcomes && (
                 <div>
-                  <h5 style={{ fontSize: '0.9rem', fontWeight: 700, color: '#0f172a', marginBottom: '0.3rem' }}>Results & Impact</h5>
-                  <p style={{ fontSize: '0.85rem', color: '#64748b', lineHeight: 1.6 }}>{project.outcomes}</p>
+                  <h5 style={{ fontSize: '0.9rem', fontWeight: 700, color: 'var(--text-main)', marginBottom: '0.3rem' }}>Results & Impact</h5>
+                  <p style={{ fontSize: '0.85rem', color: 'var(--text-light)', lineHeight: 1.6 }}>{project.outcomes}</p>
                 </div>
               )}
             </div>

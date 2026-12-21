@@ -1,6 +1,7 @@
 import React from 'react';
 import HeroSection from '../components/HeroSection';
 import AboutSection from '../components/AboutSection';
+import InternshipsSection from '../components/InternshipsSection';
 import SkillsSection from '../components/SkillsSection';
 import ProjectsSection from '../components/ProjectsSection';
 import CertsSection from '../components/CertsSection';
@@ -13,6 +14,7 @@ const HomePage = ({ about, skills, projects, certifications, contactInfo, resume
     <main>
       <HeroSection about={about} contactInfo={contactInfo} />
       <AboutSection about={about} />
+      <InternshipsSection about={about} />
       <SkillsSection skills={skills} />
       <ProjectsSection projects={projects} />
       <CertsSection certifications={certifications} />

@@ -23,6 +23,10 @@ const certificationSchema = new mongoose.Schema(
       type: String,
       default: ''
     },
+    description: {
+      type: String,
+      default: ''
+    },
     verificationUrl: {
       type: String,
       default: ''

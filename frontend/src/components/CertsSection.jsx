@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Award, Calendar, ExternalLink, Image, ShieldCheck } from 'lucide-react';
+import { Award, Calendar, ExternalLink, Image, ShieldCheck, Download } from 'lucide-react';
 
 const CertsSection = ({ certifications = [] }) => {
   const [activeCert, setActiveCert] = useState(null);
@@ -17,7 +17,7 @@ const CertsSection = ({ certifications = [] }) => {
   };
 
   return (
-    <section id="certifications" className="section">
+    <section id="certifications" className="section section-alt">
       <div className="container">
         <div className="section-header">
           <span className="section-tag">Verified Accomplishments</span>
@@ -58,7 +58,7 @@ const CertsSection = ({ certifications = [] }) => {
                     )}
 
                     <h3 
-                      style={{ fontSize: '1.1rem', fontWeight: 700, color: '#0f172a', lineHeight: 1.4, cursor: 'pointer' }}
+                      style={{ fontSize: '1.1rem', fontWeight: 700, color: 'var(--text-main)', lineHeight: 1.4, cursor: 'pointer' }}
                       onClick={() => setActiveCert(cert)}
                     >
                       {cert.name}
@@ -67,7 +67,7 @@ const CertsSection = ({ certifications = [] }) => {
                 </div>
 
                 <div style={{ flex: 1, display: 'flex', flexDirection: 'column', justifyContent: 'flex-end', paddingTop: '0.75rem', borderTop: '1px solid var(--border-color)', marginTop: 'auto' }}>
-                  <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.85rem', color: '#64748b', marginBottom: '0.75rem' }}>
+                  <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.85rem', color: 'var(--text-muted)', marginBottom: '0.75rem' }}>
                     <div style={{ display: 'flex', alignItems: 'center', gap: '0.35rem' }}>
                       <Calendar size={14} color="var(--primary)" />
                       <span>{cert.year}</span>
@@ -87,6 +87,31 @@ const CertsSection = ({ certifications = [] }) => {
                   >
                     <Image size={16} /> View Certificate Details
                   </button>
+                  {((cert.verificationUrl && cert.verificationUrl.startsWith('http')) || cert.certificateImage) && (
+                    <div style={{ display: 'flex', gap: '0.5rem', marginTop: '0.5rem' }}>
+                      {cert.verificationUrl && cert.verificationUrl.startsWith('http') && (
+                        <a
+                          href={cert.verificationUrl}
+                          target="_blank"
+                          rel="noreferrer"
+                          className="btn btn-outline btn-sm"
+                          style={{ flex: 1, textDecoration: 'none' }}
+                        >
+                          <ExternalLink size={15} /> Verify
+                        </a>
+                      )}
+                      {cert.certificateImage && (
+                        <a
+                          href={cert.certificateImage}
+                          download={`${cert.name.replace(/[^\w\s-]/g, '').trim().replace(/\s+/g, '_')}.png`}
+                          className="btn btn-secondary btn-sm"
+                          style={{ flex: 1, textDecoration: 'none' }}
+                        >
+                          <Download size={15} /> Download
+                        </a>
+                      )}
+                    </div>
+                  )}
                 </div>
               </div>
             );
@@ -120,7 +145,7 @@ const CertsSection = ({ certifications = [] }) => {
             </div>
             <div className="modal-body" style={{ textAlign: 'center' }}>
               {activeCert.certificateImage ? (
-                <div style={{ width: '100%', maxHeight: '520px', borderRadius: 'var(--radius-md)', overflow: 'hidden', border: '1px solid var(--border-color)', marginBottom: '1.25rem', backgroundColor: '#f8fafc' }}>
+                <div style={{ width: '100%', maxHeight: '520px', borderRadius: 'var(--radius-md)', overflow: 'hidden', border: '1px solid var(--border-color)', marginBottom: '1.25rem', backgroundColor: 'var(--bg-main)' }}>
                   <img src={activeCert.certificateImage} alt={activeCert.name} style={{ width: '100%', height: '100%', objectFit: 'contain', maxHeight: '500px' }} />
                 </div>
               ) : (
@@ -129,9 +154,41 @@ const CertsSection = ({ certifications = [] }) => {
                 </div>
               )}
               
-              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '1rem', fontSize: '0.9rem', color: '#64748b', paddingTop: '0.75rem', borderTop: '1px solid var(--border-color)' }}>
-                <span>Issued: {activeCert.year} | Recipient: ABHILASH REDDY GURRALA</span>
-                {activeCert.credentialId && <span>Credential ID: <strong>{activeCert.credentialId}</strong></span>}
+              {activeCert.description && (
+                <div style={{ textAlign: 'left', marginBottom: '1.25rem', fontSize: '0.95rem', color: 'var(--text-muted)', lineHeight: 1.6 }}>
+                  {activeCert.description}
+                </div>
+              )}
+              
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '1rem', fontSize: '0.9rem', color: 'var(--text-muted)', paddingTop: '0.75rem', borderTop: '1px solid var(--border-color)' }}>
+                <div style={{ textAlign: 'left' }}>
+                  <div style={{ marginBottom: '0.25rem' }}>Issued: {activeCert.year} | Recipient: ABHILASH REDDY GURRALA</div>
+                  {activeCert.credentialId && <div>Credential ID: <strong>{activeCert.credentialId}</strong></div>}
+                </div>
+                
+                <div style={{ display: 'flex', gap: '0.75rem' }}>
+                  {activeCert.verificationUrl && activeCert.verificationUrl !== '#' && (
+                    <a
+                      href={activeCert.verificationUrl}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="btn btn-secondary btn-sm"
+                      style={{ textDecoration: 'none' }}
+                    >
+                      <ExternalLink size={16} /> Verify
+                    </a>
+                  )}
+                  {activeCert.certificateImage && (
+                    <a
+                      href={activeCert.certificateImage}
+                      download={`${activeCert.name.replace(/\s+/g, '_')}_Certificate.png`}
+                      className="btn btn-primary btn-sm"
+                      style={{ textDecoration: 'none' }}
+                    >
+                      <Download size={16} /> Download
+                    </a>
+                  )}
+                </div>
               </div>
             </div>
           </div>

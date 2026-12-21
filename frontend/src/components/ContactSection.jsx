@@ -45,7 +45,7 @@ const ContactSection = ({ contactInfo, showToast }) => {
   };
 
   return (
-    <section id="contact" className="section">
+    <section id="contact" className="section section-alt">
       <div className="container">
         <div className="section-header">
           <span className="section-tag">Get In Touch</span>
@@ -56,10 +56,10 @@ const ContactSection = ({ contactInfo, showToast }) => {
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))', gap: '2.5rem' }}>
           {/* Left Column: Direct Contact Info */}
           <div>
-            <h3 style={{ fontSize: '1.4rem', fontWeight: 700, color: '#0f172a', marginBottom: '1rem' }}>
+            <h3 style={{ fontSize: '1.4rem', fontWeight: 700, color: 'var(--text-main)', marginBottom: '1rem' }}>
               Let's Connect
             </h3>
-            <p style={{ fontSize: '0.95rem', color: '#64748b', lineHeight: 1.6, marginBottom: '2rem' }}>
+            <p style={{ fontSize: '0.95rem', color: 'var(--text-light)', lineHeight: 1.6, marginBottom: '2rem' }}>
               Feel free to reach out directly via phone, email, or LinkedIn. I am actively seeking full-time opportunities and internships.
             </p>
 
@@ -69,8 +69,8 @@ const ContactSection = ({ contactInfo, showToast }) => {
                   <Phone size={22} />
                 </div>
                 <div>
-                  <span style={{ fontSize: '0.8rem', color: '#94a3b8', display: 'block', fontWeight: 600 }}>Phone</span>
-                  <a href={`tel:${phone.replace(/\s+/g, '')}`} style={{ fontSize: '0.95rem', fontWeight: 600, color: '#0f172a' }}>{phone}</a>
+                  <span style={{ fontSize: '0.8rem', color: 'var(--text-light)', display: 'block', fontWeight: 600 }}>Phone</span>
+                  <a href={`tel:${phone.replace(/\s+/g, '')}`} style={{ fontSize: '0.95rem', fontWeight: 600, color: 'var(--text-main)' }}>{phone}</a>
                 </div>
               </div>
 
@@ -79,8 +79,8 @@ const ContactSection = ({ contactInfo, showToast }) => {
                   <Mail size={22} />
                 </div>
                 <div>
-                  <span style={{ fontSize: '0.8rem', color: '#94a3b8', display: 'block', fontWeight: 600 }}>Email</span>
-                  <a href={`mailto:${email}`} style={{ fontSize: '0.95rem', fontWeight: 600, color: '#0f172a' }}>{email}</a>
+                  <span style={{ fontSize: '0.8rem', color: 'var(--text-light)', display: 'block', fontWeight: 600 }}>Email</span>
+                  <a href={`mailto:${email}`} style={{ fontSize: '0.95rem', fontWeight: 600, color: 'var(--text-main)' }}>{email}</a>
                 </div>
               </div>
 
@@ -89,8 +89,8 @@ const ContactSection = ({ contactInfo, showToast }) => {
                   <MapPin size={22} />
                 </div>
                 <div>
-                  <span style={{ fontSize: '0.8rem', color: '#94a3b8', display: 'block', fontWeight: 600 }}>Location</span>
-                  <span style={{ fontSize: '0.95rem', fontWeight: 600, color: '#0f172a' }}>{location}</span>
+                  <span style={{ fontSize: '0.8rem', color: 'var(--text-light)', display: 'block', fontWeight: 600 }}>Location</span>
+                  <span style={{ fontSize: '0.95rem', fontWeight: 600, color: 'var(--text-main)' }}>{location}</span>
                 </div>
               </div>
             </div>
@@ -120,7 +120,7 @@ const ContactSection = ({ contactInfo, showToast }) => {
 
           {/* Right Column: Contact Form */}
           <div className="card" style={{ padding: '2rem' }}>
-            <h3 style={{ fontSize: '1.25rem', fontWeight: 700, color: '#0f172a', marginBottom: '1.25rem' }}>
+            <h3 style={{ fontSize: '1.25rem', fontWeight: 700, color: 'var(--text-main)', marginBottom: '1.25rem' }}>
               Send a Direct Message
             </h3>
 

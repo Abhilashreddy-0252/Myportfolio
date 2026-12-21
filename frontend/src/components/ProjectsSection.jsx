@@ -23,7 +23,7 @@ const ProjectsSection = ({ projects = [] }) => {
   });
 
   return (
-    <section id="projects" className="section section-alt">
+    <section id="projects" className="section">
       <div className="container">
         <div className="section-header">
           <span className="section-tag">Featured Engineering Projects</span>
@@ -49,7 +49,7 @@ const ProjectsSection = ({ projects = [] }) => {
 
           {/* Search Bar */}
           <div style={{ position: 'relative', minWidth: '260px', flex: 1, maxWidth: '350px' }}>
-            <Search size={18} style={{ position: 'absolute', left: '0.9rem', top: '50%', transform: 'translateY(-50%)', color: '#94a3b8' }} />
+            <Search size={18} style={{ position: 'absolute', left: '0.9rem', top: '50%', transform: 'translateY(-50%)', color: 'var(--text-light)' }} />
             <input
               type="text"
               placeholder="Search projects or tools..."
@@ -64,7 +64,7 @@ const ProjectsSection = ({ projects = [] }) => {
         {/* Project Cards Grid */}
         {filteredProjects.length === 0 ? (
           <div className="card" style={{ textAlign: 'center', padding: '3rem 1rem' }}>
-            <p style={{ color: '#64748b', fontSize: '1rem' }}>No projects match your search criteria.</p>
+            <p style={{ color: 'var(--text-light)', fontSize: '1rem' }}>No projects match your search criteria.</p>
           </div>
         ) : (
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))', gap: '2rem' }}>
@@ -97,10 +97,10 @@ const ProjectsSection = ({ projects = [] }) => {
                 </div>
 
                 {/* Project Title & Short Description */}
-                <h3 style={{ fontSize: '1.25rem', fontWeight: 700, color: '#0f172a', marginBottom: '0.5rem' }}>
+                <h3 style={{ fontSize: '1.25rem', fontWeight: 700, color: 'var(--text-main)', marginBottom: '0.5rem' }}>
                   {project.title}
                 </h3>
-                <p style={{ fontSize: '0.9rem', color: '#64748b', lineHeight: 1.6, marginBottom: '1.25rem', flex: 1 }}>
+                <p style={{ fontSize: '0.9rem', color: 'var(--text-muted)', lineHeight: 1.6, marginBottom: '1.25rem', flex: 1 }}>
                   {project.shortDescription}
                 </p>
 

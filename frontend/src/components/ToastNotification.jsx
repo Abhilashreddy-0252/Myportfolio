@@ -13,7 +13,7 @@ const ToastNotification = ({ toast, onClose }) => {
           <CheckCircle size={20} color="#10b981" />
         )}
         <span style={{ flex: 1 }}>{toast.message}</span>
-        <button onClick={onClose} style={{ background: 'none', border: 'none', cursor: 'pointer', color: '#64748b' }}>
+        <button onClick={onClose} style={{ background: 'none', border: 'none', cursor: 'pointer', color: 'var(--text-muted)' }}>
           <X size={16} />
         </button>
       </div>

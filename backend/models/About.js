@@ -38,14 +38,14 @@ const aboutSchema = new mongoose.Schema(
     },
     careerObjective: {
       type: String,
-      default: 'To secure a challenging software engineering position where I can apply my programming skills in Java, Python, and Full Stack Web Development to deliver high-quality scalable software.'
+      default: 'To secure a challenging role as a Full Stack Developer, Frontend Developer, or Software Developer, where I can leverage my skills in Data Structures & Algorithms (DSA) to build impactful applications.'
     },
     profileImage: {
       type: String,
       default: ''
     },
     education: [educationSchema],
-    internship: internshipSchema,
+    internships: [internshipSchema],
     interests: [String],
     personalInfo: {
       location: { type: String, default: 'Telangana, India' },

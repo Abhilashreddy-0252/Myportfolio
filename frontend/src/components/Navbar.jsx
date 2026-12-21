@@ -1,11 +1,19 @@
 import React, { useState, useEffect } from 'react';
-import { Menu, X, Shield, LogOut } from 'lucide-react';
+import { Menu, X, Shield, LogOut, Sun, Moon } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 
 const Navbar = ({ activeSection, onNavigateAdmin, currentView }) => {
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [theme, setTheme] = useState(localStorage.getItem('theme') || 'light');
   const { isAuthenticated, logout } = useAuth();
+
+  useEffect(() => {
+    document.documentElement.setAttribute('data-theme', theme);
+    localStorage.setItem('theme', theme);
+  }, [theme]);
+
+  const toggleTheme = () => setTheme(prev => prev === 'light' ? 'dark' : 'light');
 
   useEffect(() => {
     const handleScroll = () => {
@@ -18,6 +26,7 @@ const Navbar = ({ activeSection, onNavigateAdmin, currentView }) => {
   const navItems = [
     { label: 'Home', href: '#home' },
     { label: 'About', href: '#about' },
+    { label: 'Internships', href: '#internships' },
     { label: 'Skills', href: '#skills' },
     { label: 'Projects', href: '#projects' },
     { label: 'Certifications', href: '#certifications' },
@@ -104,9 +113,21 @@ const Navbar = ({ activeSection, onNavigateAdmin, currentView }) => {
           )}
         </ul>
 
-        <button className="nav-toggle" onClick={() => setMobileOpen(!mobileOpen)} aria-label="Toggle menu">
-          {mobileOpen ? <X /> : <Menu />}
-        </button>
+        <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+          <button
+            onClick={toggleTheme}
+            className="btn btn-secondary btn-sm"
+            style={{ padding: '0.45rem', borderRadius: 'var(--radius-full)' }}
+            aria-label="Toggle theme"
+            title={theme === 'light' ? 'Switch to Dark Mode' : 'Switch to Light Mode'}
+          >
+            {theme === 'light' ? <Moon size={18} /> : <Sun size={18} />}
+          </button>
+
+          <button className="nav-toggle" onClick={() => setMobileOpen(!mobileOpen)} aria-label="Toggle menu">
+            {mobileOpen ? <X /> : <Menu />}
+          </button>
+        </div>
       </div>
     </nav>
   );

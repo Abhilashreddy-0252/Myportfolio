@@ -38,7 +38,7 @@ const SkillsSection = ({ skills = [] }) => {
   }, {});
 
   return (
-    <section id="skills" className="section">
+    <section id="skills" className="section section-alt">
       <div className="container">
         <div className="section-header">
           <span className="section-tag">Technical & Professional Competencies</span>
@@ -71,13 +71,13 @@ const SkillsSection = ({ skills = [] }) => {
                     <div style={{ width: 36, height: 36, borderRadius: 'var(--radius-md)', backgroundColor: 'var(--primary-light)', color: 'var(--primary)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
                       <CategoryIcon size={20} />
                     </div>
-                    <h3 style={{ fontSize: '1.15rem', fontWeight: 700, color: '#0f172a' }}>{catName}</h3>
+                    <h3 style={{ fontSize: '1.15rem', fontWeight: 700, color: 'var(--text-main)' }}>{catName}</h3>
                   </div>
 
                   <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
                     {groupedSkills[catName].map((skill) => (
                       <div key={skill._id || skill.name}>
-                        <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.9rem', fontWeight: 600, color: '#0f172a', marginBottom: '0.35rem' }}>
+                        <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.9rem', fontWeight: 600, color: 'var(--text-main)', marginBottom: '0.35rem' }}>
                           <span>{skill.name}</span>
                           <span style={{ color: 'var(--primary)', fontWeight: 700 }}>{skill.proficiency}%</span>
                         </div>
@@ -104,7 +104,7 @@ const SkillsSection = ({ skills = [] }) => {
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '1.5rem' }}>
             {filteredSkills.map((skill) => (
               <div key={skill._id || skill.name} className="card" style={{ padding: '1.25rem' }}>
-                <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '1rem', fontWeight: 600, color: '#0f172a', marginBottom: '0.5rem' }}>
+                <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '1rem', fontWeight: 600, color: 'var(--text-main)', marginBottom: '0.5rem' }}>
                   <span>{skill.name}</span>
                   <span style={{ color: 'var(--primary)', fontWeight: 700 }}>{skill.proficiency}%</span>
                 </div>

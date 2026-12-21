@@ -7,7 +7,7 @@ const ResumeSection = ({ resume }) => {
   const fileSize = resume?.fileSize || '240 KB';
 
   return (
-    <section id="resume" className="section section-alt">
+    <section id="resume" className="section">
       <div className="container">
         <div className="section-header">
           <span className="section-tag">Curriculum Vitae</span>
@@ -23,8 +23,8 @@ const ResumeSection = ({ resume }) => {
                 <FileText size={24} />
               </div>
               <div>
-                <h3 style={{ fontSize: '1.15rem', fontWeight: 700, color: '#0f172a' }}>{fileName}</h3>
-                <span style={{ fontSize: '0.85rem', color: '#64748b' }}>PDF Document • {fileSize}</span>
+                <h3 style={{ fontSize: '1.15rem', fontWeight: 700, color: 'var(--text-main)' }}>{fileName}</h3>
+                <span style={{ fontSize: '0.85rem', color: 'var(--text-light)' }}>PDF Document • {fileSize}</span>
               </div>
             </div>
 
@@ -46,7 +46,7 @@ const ResumeSection = ({ resume }) => {
               borderRadius: 'var(--radius-md)',
               border: '1px solid var(--border-color)',
               overflow: 'hidden',
-              backgroundColor: '#f1f5f9'
+              backgroundColor: 'var(--bg-alt)'
             }}
           >
             <iframe
@@ -58,7 +58,7 @@ const ResumeSection = ({ resume }) => {
             />
           </div>
 
-          <div style={{ marginTop: '1.25rem', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '0.5rem', fontSize: '0.85rem', color: '#64748b' }}>
+          <div style={{ marginTop: '1.25rem', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '0.5rem', fontSize: '0.85rem', color: 'var(--text-light)' }}>
             <ShieldCheck size={16} color="var(--primary)" />
             <span>Always kept up-to-date via Admin Dashboard</span>
           </div>
