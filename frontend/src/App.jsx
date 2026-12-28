@@ -5,9 +5,9 @@ import AdminLoginPage from './pages/AdminLoginPage';
 import AdminDashboardPage from './pages/AdminDashboardPage';
 import ProtectedRoute from './components/ProtectedRoute';
 import ToastNotification from './components/ToastNotification';
-import LoadingSpinner from './components/LoadingSpinner';
 
 import {
+  fallbackData,
   fetchAboutService,
   fetchSkillsService,
   fetchProjectsService,
@@ -20,15 +20,14 @@ function App() {
   const [currentView, setCurrentView] = useState('public'); // 'public', 'login', 'dashboard'
   const [activeSection, setActiveSection] = useState('home');
   const [toast, setToast] = useState(null);
-  const [loading, setLoading] = useState(true);
 
   // Data states
-  const [about, setAbout] = useState(null);
-  const [skills, setSkills] = useState([]);
-  const [projects, setProjects] = useState([]);
-  const [certifications, setCertifications] = useState([]);
-  const [contactInfo, setContactInfo] = useState(null);
-  const [resume, setResume] = useState(null);
+  const [about, setAbout] = useState(fallbackData.about);
+  const [skills, setSkills] = useState(fallbackData.skills);
+  const [projects, setProjects] = useState(fallbackData.projects);
+  const [certifications, setCertifications] = useState(fallbackData.certifications);
+  const [contactInfo, setContactInfo] = useState(fallbackData.contactInfo);
+  const [resume, setResume] = useState(fallbackData.resume);
 
   const loadAllData = async () => {
     try {
@@ -41,16 +40,14 @@ function App() {
         fetchResumeService()
       ]);
 
-      setAbout(aboutData);
-      setSkills(skillsData);
-      setProjects(projectsData);
-      setCertifications(certsData);
-      setContactInfo(contactData);
-      setResume(resumeData);
+      setAbout(aboutData ?? fallbackData.about);
+      setSkills(skillsData ?? fallbackData.skills);
+      setProjects(projectsData ?? fallbackData.projects);
+      setCertifications(certsData ?? fallbackData.certifications);
+      setContactInfo(contactData ?? fallbackData.contactInfo);
+      setResume(resumeData ?? fallbackData.resume);
     } catch (err) {
       console.error('Data load error:', err);
-    } finally {
-      setLoading(false);
     }
   };
 
@@ -87,10 +84,6 @@ function App() {
     setCurrentView(view);
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
-
-  if (loading) {
-    return <LoadingSpinner message="Initializing Abhilash Reddy Gurrala Portfolio..." />;
-  }
 
   return (
     <div>
