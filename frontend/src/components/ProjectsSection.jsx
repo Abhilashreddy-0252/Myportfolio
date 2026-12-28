@@ -67,7 +67,7 @@ const ProjectsSection = ({ projects = [] }) => {
             <p style={{ color: 'var(--text-light)', fontSize: '1rem' }}>No projects match your search criteria.</p>
           </div>
         ) : (
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))', gap: '2rem' }}>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 320px), 1fr))', gap: '2rem' }}>
             {filteredProjects.map((project) => (
               <div key={project._id || project.title} className="card" style={{ display: 'flex', flexDirection: 'column' }}>
                 {/* Project Image / Placeholder Banner */}
@@ -87,7 +87,7 @@ const ProjectsSection = ({ projects = [] }) => {
                   }}
                 >
                   {project.image ? (
-                    <img src={project.image} alt={project.title} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
+                    <img loading="lazy" src={project.image} alt={project.title} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
                   ) : (
                     <div style={{ textAlign: 'center', color: 'var(--primary)', padding: '1rem' }}>
                       <Layers size={40} style={{ margin: '0 auto 0.4rem auto' }} />

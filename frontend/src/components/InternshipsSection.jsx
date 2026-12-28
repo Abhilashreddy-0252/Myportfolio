@@ -40,7 +40,7 @@ const InternshipsSection = ({ about }) => {
           <p className="section-subtitle">Hands-on industry and research internship experience building real-world web applications and systems.</p>
         </div>
 
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))', gap: '1.75rem' }}>
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 320px), 1fr))', gap: '1.75rem' }}>
           {internshipsList.map((intern, idx) => {
             const orgUrl = intern.website || (intern.organization?.toLowerCase().includes('edunet') ? 'https://edunetfoundation.org/' : intern.organization?.toLowerCase().includes('drdo') ? 'https://www.drdo.gov.in/' : null);
             return (

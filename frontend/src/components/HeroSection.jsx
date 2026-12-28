@@ -30,7 +30,7 @@ const HeroSection = ({ about, contactInfo }) => {
   return (
     <section id="home" className="section" style={{ paddingTop: 'calc(var(--nav-height) + 3rem)', minHeight: '88vh', display: 'flex', alignItems: 'center' }}>
       <div className="container">
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))', gap: '3rem', alignItems: 'center' }}>
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 320px), 1fr))', gap: '3rem', alignItems: 'center' }}>
           <div>
             <span className="badge badge-blue" style={{ marginBottom: '1rem' }}>
               Available for Software Engineering Roles

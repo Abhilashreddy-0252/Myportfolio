@@ -50,6 +50,7 @@ const ResumeSection = ({ resume }) => {
             }}
           >
             <iframe
+              loading="lazy"
               src={`${filePath}#toolbar=0&navpanes=0`}
               title="Abhilash Reddy Gurrala Resume Preview"
               width="100%"

@@ -62,7 +62,7 @@ const SkillsSection = ({ skills = [] }) => {
 
         {selectedCategory === 'All' ? (
           /* Render Categorized Grid Cards */
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))', gap: '2rem' }}>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 320px), 1fr))', gap: '2rem' }}>
             {Object.keys(groupedSkills).map((catName) => {
               const CategoryIcon = categoryIcons[catName] || Box;
               return (
@@ -101,7 +101,7 @@ const SkillsSection = ({ skills = [] }) => {
           </div>
         ) : (
           /* Render Filtered List */
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '1.5rem' }}>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 280px), 1fr))', gap: '1.5rem' }}>
             {filteredSkills.map((skill) => (
               <div key={skill._id || skill.name} className="card" style={{ padding: '1.25rem' }}>
                 <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '1rem', fontWeight: 600, color: 'var(--text-main)', marginBottom: '0.5rem' }}>

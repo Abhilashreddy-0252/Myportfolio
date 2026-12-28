@@ -5,15 +5,22 @@ import { useAuth } from '../context/AuthContext';
 const Navbar = ({ activeSection, onNavigateAdmin, currentView }) => {
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
-  const [theme, setTheme] = useState(localStorage.getItem('theme') || 'light');
+  const [theme, setTheme] = useState('light');
   const { isAuthenticated, logout } = useAuth();
 
   useEffect(() => {
     document.documentElement.setAttribute('data-theme', theme);
-    localStorage.setItem('theme', theme);
   }, [theme]);
 
-  const toggleTheme = () => setTheme(prev => prev === 'light' ? 'dark' : 'light');
+  useEffect(() => {
+    if (localStorage.getItem('theme') === 'dark') setTheme('dark');
+  }, []);
+
+  const toggleTheme = () => {
+    const next = theme === 'light' ? 'dark' : 'light';
+    localStorage.setItem('theme', next);
+    setTheme(next);
+  };
 
   useEffect(() => {
     const handleScroll = () => {
