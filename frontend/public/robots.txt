@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://myportfolio-flax-omega-19.vercel.app/sitemap.xml
