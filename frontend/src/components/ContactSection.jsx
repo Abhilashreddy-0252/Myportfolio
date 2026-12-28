@@ -45,7 +45,7 @@ const ContactSection = ({ contactInfo, showToast }) => {
   };
 
   return (
-    <section id="contact" className="section section-alt">
+    <section id="contact" className="section section-alt" data-nosnippet="">
       <div className="container">
         <div className="section-header">
           <span className="section-tag">Get In Touch</span>
@@ -53,7 +53,7 @@ const ContactSection = ({ contactInfo, showToast }) => {
           <p className="section-subtitle">Have a question or want to discuss software engineering opportunities? Send a message below!</p>
         </div>
 
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))', gap: '2.5rem' }}>
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 320px), 1fr))', gap: '2.5rem' }}>
           {/* Left Column: Direct Contact Info */}
           <div>
             <h3 style={{ fontSize: '1.4rem', fontWeight: 700, color: 'var(--text-main)', marginBottom: '1rem' }}>

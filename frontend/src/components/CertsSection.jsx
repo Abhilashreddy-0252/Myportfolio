@@ -25,7 +25,7 @@ const CertsSection = ({ certifications = [] }) => {
           <p className="section-subtitle">Official industry certifications and professional training credentials earned from global organizations.</p>
         </div>
 
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: '1.75rem' }}>
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 300px), 1fr))', gap: '1.75rem' }}>
           {certifications.map((cert) => {
             const orgUrl = getOrgWebsite(cert);
             return (
@@ -35,7 +35,7 @@ const CertsSection = ({ certifications = [] }) => {
                     style={{ width: '100%', height: '160px', borderRadius: 'var(--radius-md)', overflow: 'hidden', marginBottom: '1rem', border: '1px solid var(--border-color)', cursor: 'pointer' }}
                     onClick={() => setActiveCert(cert)}
                   >
-                    <img src={cert.certificateImage} alt={cert.name} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
+                    <img loading="lazy" src={cert.certificateImage} alt={cert.name} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
                   </div>
                 )}
                 <div style={{ display: 'flex', alignItems: 'flex-start', gap: '0.75rem', marginBottom: '0.75rem' }}>

@@ -5,7 +5,7 @@ const AuthContext = createContext();
 
 export const AuthProvider = ({ children }) => {
   const [admin, setAdmin] = useState(null);
-  const [token, setToken] = useState(localStorage.getItem('portfolio_token') || '');
+  const [token, setToken] = useState(() => typeof window === 'undefined' ? '' : localStorage.getItem('portfolio_token') || '');
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {

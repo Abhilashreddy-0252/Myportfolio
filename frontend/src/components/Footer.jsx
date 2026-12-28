@@ -47,7 +47,7 @@ const Footer = ({ onNavigateAdmin }) => {
         </div>
 
         <div style={{ borderTop: '1px solid var(--border-color)', paddingTop: '1.5rem', display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: '1rem', fontSize: '0.85rem' }}>
-          <p>© {new Date().getFullYear()} Abhilash Reddy Gurrala. All rights reserved.</p>
+          <p suppressHydrationWarning>© {new Date().getFullYear()} Abhilash Reddy Gurrala. All rights reserved.</p>
 
           <div style={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
             <a href="https://github.com/Abhilashreddy-0252" target="_blank" rel="noreferrer" style={{ color: 'var(--text-light)' }}><Github size={18} /></a>
