@@ -19,11 +19,11 @@ api.interceptors.request.use((config) => {
 }, (error) => Promise.reject(error));
 
 // Initial Fallback Data from Abhilash Reddy Gurrala Resume
-const fallbackData = {
+export const fallbackData = {
   about: {
-    fullName: 'ABHILASH REDDY GURRALA',
+    fullName: 'Abhilash Reddy Gurrala',
     title: 'Full Stack Developer & IT Student',
-    shortBio: 'Final-year Information Technology student passionate about software engineering, full stack web development, and machine learning.',
+    shortBio: 'I’m a final-year IT student at Teegala Krishna Reddy Engineering College. I build full-stack and AI applications, from a recruitment portal to a Python FAQ chatbot.',
     professionalSummary: 'Final-year Information Technology student with hands-on experience in Python, Django, SQL, and full-stack web development. Passionate about software development and currently strengthening Data Structures and Algorithms. Eager to contribute to a dynamic software engineering team.',
     careerObjective: 'To secure a challenging role as a Full Stack Developer, Frontend Developer, or Software Developer, where I can leverage my skills in Data Structures & Algorithms (DSA) to build impactful applications.',
     education: [
